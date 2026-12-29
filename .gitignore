@@ -84,3 +84,15 @@ tmp/
 
 # Agent workspace / superpowers plans scratch
 docs/superpowers/
+
+# Claude Code local state
+.claude/plans/
+.claude/worktrees/
+.claude/settings.local.json
+
+# gomobile output
+*.aar
+*.xcframework/
+
+# Kotlin compiler daemon state
+android/.kotlin/

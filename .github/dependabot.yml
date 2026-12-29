@@ -4,8 +4,40 @@ updates:
     directory: "/"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      # codeql-action/init and codeql-action/analyze must move in the same commit:
+      # CI fails when their versions differ.
+      codeql:
+        patterns:
+          - "github/codeql-action*"
+      # Groups cover version updates only by default; security updates need their own.
+      codeql-security:
+        applies-to: security-updates
+        patterns:
+          - "github/codeql-action*"
+
+  - package-ecosystem: "gradle"
+    directory: "/android"
+    schedule:
+      interval: "weekly"
+    cooldown:
+      default-days: 7
+    groups:
+      # The Compose compiler plugin must match the Kotlin Gradle plugin; bumping
+      # only one fails the build.
+      kotlin:
+        patterns:
+          # Maven coordinates; does not match org.jetbrains.kotlinx.
+          - "org.jetbrains.kotlin:*"
+          # Gradle plugin ids.
+          - "org.jetbrains.kotlin.android*"
+          - "org.jetbrains.kotlin.plugin*"
 
   - package-ecosystem: "gomod"
     directory: "/core"
     schedule:
       interval: "weekly"
+    cooldown:
+      default-days: 7

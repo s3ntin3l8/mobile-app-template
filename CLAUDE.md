@@ -17,10 +17,11 @@ Guidance for Claude Code (claude.ai/code) and AI coding assistants working in th
 
 ```sh
 # Pre-PR Gates & Testing
-make check           # check core (lint + test) and android (lint + test)
+make check           # lint + test (run before opening a PR)
 make test            # run go core unit tests
-make lint            # pre-commit check + golangci-lint
+make lint            # pre-commit on all files + go vet
 make android         # assemble android debug build
+make android-test    # android unit tests + release compile
 ```
 
 ## Architecture & Responsibilities
