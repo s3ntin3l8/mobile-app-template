@@ -24,6 +24,8 @@ make android         # assemble android debug build
 make android-test    # android unit tests + release compile
 ```
 
+CI builds and tests Android on every pull request; `make check` does not, so run `make android android-test` after changing `android/`.
+
 ## Architecture & Responsibilities
 
 | Subsystem | Responsibility |

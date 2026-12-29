@@ -61,6 +61,41 @@ jobs:
           flags: core
           fail_ci_if_error: false
 
+  test-android:
+    name: Android (build · unit tests)
+    # Same release-please skip as test-core. No path filter: a required check must
+    # report on every pull request, and Dependabot's Gradle bumps must run it.
+    if: >-
+      ${{ !(github.event_name == 'pull_request' &&
+      github.event.pull_request.user.login == 'github-actions[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      startsWith(github.head_ref, 'release-please--')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up JDK
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: gradle
+
+      # Keep in step with compileSdk in android/app/build.gradle.kts.
+      - name: Install Android SDK packages
+        run: |
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install \
+            'platforms;android-37.1' 'build-tools;36.0.0'
+
+      - name: Build debug APK
+        run: make android
+
+      - name: Android unit tests and release compile
+        run: make android-test
+
   lint:
     name: Pre-commit & Lint
     runs-on: ubuntu-latest

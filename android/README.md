@@ -18,8 +18,10 @@ make android         # debug APK in android/app/build/outputs/apk/debug/
 make android-test    # unit tests + release compile
 ```
 
-CI does not build the Android app: run both before merging a change or a Dependabot
-bump under `android/`.
+CI runs both on every pull request (the `Android (build · unit tests)` job in
+`.github/workflows/ci.yml`), so Dependabot's Gradle bumps are built too. The template
+has no unit tests yet; add them under `app/src/test/`. When you change `compileSdk`,
+change the SDK platform that job installs as well.
 
 ## Toolchain
 
