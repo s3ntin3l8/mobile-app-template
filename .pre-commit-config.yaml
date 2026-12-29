@@ -5,6 +5,8 @@ repos:
     hooks:
       - id: detect-secrets
         args: ['--baseline', '.secrets.baseline']
+        # Holds the checksum of the Gradle download, which changes with every bump.
+        exclude: gradle/wrapper/gradle-wrapper\.properties
 
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0

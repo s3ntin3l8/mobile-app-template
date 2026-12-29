@@ -20,11 +20,11 @@ lint: ## Run pre-commit on all files, then go vet
 	cd core && go vet ./...
 
 android: ## Assemble the Android debug build
-	cd android && if [ -f "./gradlew" ]; then ./gradlew assembleDebug; fi
+	cd android && ./gradlew assembleDebug
 
 android-test: ## Run Android unit tests + release compile check
-	cd android && if [ -f "./gradlew" ]; then ./gradlew testDebugUnitTest compileReleaseKotlin; fi
+	cd android && ./gradlew testDebugUnitTest compileReleaseKotlin
 
 clean: ## Remove build artifacts
 	rm -rf dist/ coverage.txt core/coverage.txt
-	cd android && if [ -f "./gradlew" ]; then ./gradlew clean; fi
+	cd android && ./gradlew clean
