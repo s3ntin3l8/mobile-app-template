@@ -9,11 +9,7 @@
 - **No direct commits to `main`:** All changes must go through pull requests.
 - **One Issue = One PR:** Keep PR scopes aligned strictly with the issue blueprint.
 
-## Automated Reviews with Hermes
+## Reviews
 
-This repo runs automated code review via **Hermes**.
-- On PR open or ready for review, Hermes reviews changes automatically.
-- To request a re-review or triage, comment:
-  ```
-  @s3ntin3l8-hermes Review
-  ```
+This template ships no automated review. Review your own diff before opening a
+pull request, and resolve every review thread before merging.

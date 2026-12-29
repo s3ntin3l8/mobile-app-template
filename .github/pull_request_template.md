@@ -15,5 +15,5 @@
 -
 
 ## Review Checklist
-- [ ] Hermes review addressed / threads resolved
+- [ ] Review comments addressed / threads resolved
 - [ ] Tests passing in CI
